@@ -28,6 +28,17 @@ The first interoperability milestone is implemented:
 Pairing, browser share links, directory recursion, packaged releases, and a
 `doctor` command remain later milestones.
 
+## Documentation
+
+- [CLI reference](docs/cli-reference.md)
+- [Troubleshooting](docs/troubleshooting.md)
+- [Architecture and security invariants](docs/architecture.md)
+- [Interoperability and testing](docs/interoperability.md)
+- [Why a new CLI instead of `localsend-rs`](docs/localsend-rs-audit.md)
+- [Contributing](CONTRIBUTING.md)
+
+The [documentation index](docs/README.md) separates user and maintainer guides.
+
 ## Build and install
 
 Rust 1.93 or newer is required. The toolchain file selects the tested version.
@@ -169,6 +180,10 @@ cargo clippy -p lsend --all-targets --no-deps -- -D warnings
 cargo test -p localsend --features full --locked
 cargo test -p lsend --locked
 ```
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for change discipline and
+[the interoperability guide](docs/interoperability.md) for the release matrix
+and official-core update procedure.
 
 The test suite includes the official core's unit and integration tests, direct
 official-core oracle tests in both directions, and a real two-process
