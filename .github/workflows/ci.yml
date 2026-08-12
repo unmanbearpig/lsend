@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@1.93.0
+        with:
+          components: clippy, rustfmt
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Formatting
+        run: cargo fmt -p lsend --check
+
+      - name: Lints
+        run: cargo clippy -p lsend --all-targets --no-deps -- -D warnings
+
+      - name: Official core tests
+        run: cargo test -p localsend --features full --locked
+
+      - name: CLI and interoperability tests
+        run: cargo test -p lsend --locked
+
+      - name: Release build
+        run: cargo build --locked --release
